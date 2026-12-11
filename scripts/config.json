@@ -1,0 +1,282 @@
+{
+  "brand": {
+    "name": "PK 4women Clinic",
+    "short_code": "4W",
+    "tagline": "Better Health for women",
+    "subtitle": "Hệ thống Phòng khám Chuyên khoa Sản Phụ khoa • 24 Ngõ 168 Hào Nam, Hà Nội",
+    "hotline": "CSKH: 0899 973 555 • Lễ tân: 0929 665 665",
+    "logo_path": "logo_thumb.png",
+    "colors": {
+      "primary": "#057079",
+      "primary_dark": "#034E55",
+      "primary_light": "#E4F3F4",
+      "cream": "#F0E0CA",
+      "gold": "#B5844C",
+      "accent": "#0E9488",
+      "accent_light": "#CCFBF1",
+      "bg": "#F5FAFA",
+      "surface": "#FFFFFF",
+      "border": "#CBE2E5",
+      "text": "#0E2A2E",
+      "muted": "#4A6A6E"
+    }
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "working_shifts": [
+    {
+      "id": "sang",
+      "name": "Ca Sáng",
+      "start": "08:00",
+      "end": "12:00"
+    },
+    {
+      "id": "chieu",
+      "name": "Ca Chiều",
+      "start": "13:00",
+      "end": "17:00"
+    },
+    {
+      "id": "toi",
+      "name": "Ca Tối",
+      "start": "18:00",
+      "end": "22:00"
+    }
+  ],
+  "sla": {
+    "fast_minutes": 2,
+    "target_minutes": 5,
+    "severe_minutes": 15,
+    "unreplied_urgent_minutes": 5,
+    "exclude_auto_replies": true,
+    "include_comment_conversations": true,
+    "anonymize_customer_pii": true
+  },
+  "keywords": {
+    "booking_intent": [
+      "đặt lịch",
+      "lịch khám",
+      "khám thai",
+      "khám phụ khoa",
+      "khám nam khoa",
+      "siêu âm",
+      "bác sĩ thành",
+      "bs thành",
+      "bs hằng",
+      "bs thiệp",
+      "bs nam",
+      "bs quyết",
+      "bs dũng",
+      "mấy giờ",
+      "địa chỉ",
+      "hào nam",
+      "bảng giá",
+      "chi phí khám",
+      "đăng ký khám",
+      "tái khám",
+      "khám lại",
+      "đổi lịch",
+      "muốn qua khám",
+      "qua khám",
+      "lấy số",
+      "stt khám"
+    ],
+    "booking_confirmed": [
+      "đặt lịch thành công",
+      "stt khám",
+      "thời gian khám",
+      "đã lên lịch",
+      "xác nhận lịch khám",
+      "xác nhận lịch tái khám",
+      "đặt lịch hẹn thành công"
+    ],
+    "returning_visit": [
+      "tái khám",
+      "khám lại",
+      "lấy kết quả",
+      "kết quả xét nghiệm",
+      "hôm trước khám",
+      "tuần trước khám",
+      "tháng trước khám",
+      "lần trước",
+      "đã từng khám",
+      "đã khám bên mình",
+      "đã khám ở phòng khám",
+      "vừa khám hôm qua",
+      "địa chỉ cũ: 325",
+      "325 kim ngưu",
+      "uống thuốc",
+      "hết thuốc",
+      "mua thêm thuốc",
+      "sau khi đặt thuốc",
+      "đổi lịch khám",
+      "hẹn khám lại",
+      "theo dõi lại",
+      "đơn thuốc cũ",
+      "hồ sơ cũ"
+    ],
+    "first_visit": [
+      "lần đầu",
+      "khám mới",
+      "chưa khám bao giờ",
+      "địa chỉ phòng khám",
+      "bảng giá",
+      "chi phí khám",
+      "xem video",
+      "tiktok"
+    ],
+    "urgent_hotspot": [
+      "chờ lâu",
+      "không ai trả lời",
+      "khong ai tra loi",
+      "chậm quá",
+      "hủy lịch",
+      "bực mình",
+      "khiếu nại",
+      "ra máu",
+      "đau bụng dữ dội",
+      "cấp cứu",
+      "gọi không nghe",
+      "nhắn mãi"
+    ],
+    "auto_reply_markers": [
+      "tin nhắn tự động",
+      "cảm ơn bạn đã nhắn tin cho",
+      "hệ thống đã tiếp nhận",
+      "bạn đang phản hồi bình luận của người dùng về bài viết trên trang của mình"
+    ]
+  },
+  "doctors": [
+    {
+      "id": "bs_thanh",
+      "name": "BS. Phan Chí Thành",
+      "aliases": ["bs thành", "bsi thành", "bác sĩ thành", "phan chí thành", "bs. thành", "dr thành", "bác thành"]
+    },
+    {
+      "id": "bs_hang",
+      "name": "BS. Hằng",
+      "aliases": ["bs hằng", "bsi hằng", "bác sĩ hằng", "bs. hằng", "thu hằng", "cô hằng", "bác hằng"]
+    },
+    {
+      "id": "bs_thiep",
+      "name": "BS. Thiệp",
+      "aliases": ["bs thiệp", "bsi thiệp", "bác sĩ thiệp", "bs. thiệp", "bác thiệp"]
+    },
+    {
+      "id": "bs_nam",
+      "name": "BS. Nam",
+      "aliases": ["bs nam", "bsi nam", "bác sĩ nam", "bs. nam", "bác nam"]
+    },
+    {
+      "id": "bs_quyet",
+      "name": "BS. Quyết",
+      "aliases": ["bs quyết", "bsi quyết", "bác sĩ quyết", "bs. quyết", "bác quyết"]
+    },
+    {
+      "id": "bs_dung",
+      "name": "BS. Dũng",
+      "aliases": ["bs dũng", "bsi dũng", "bác sĩ dũng", "bs. dũng", "bác dũng"]
+    }
+  ],
+  "service_categories": [
+    {
+      "id": "phu_khoa",
+      "name": "Khám Phụ khoa / Viêm nhiễm",
+      "keywords": ["phụ khoa", "nấm", "ngứa", "rát", "khí hư", "viêm lộ tuyến", "đặt thuốc", "viêm âm đạo", "viêm cổ tử cung", "khám nấm", "mùi hôi", "polyp", "u xơ", "u nang", "lộ tuyến"]
+    },
+    {
+      "id": "thai_san",
+      "name": "Khám Thai / Siêu âm thai",
+      "keywords": ["khám thai", "siêu âm thai", "siêu âm 5d", "siêu âm 4d", "siêu âm đầu dò", "bầu", "thai kỳ", "5d", "4d", "độ mờ da gáy", "ra máu nâu", "tuần thai", "thai sớm", "dọa sảy", "sắt", "canxi", "tim thai"]
+    },
+    {
+      "id": "noi_tiet",
+      "name": "Nội tiết / Tiền mãn kinh",
+      "keywords": ["nội tiết", "nội tiết tmk", "rối loạn kinh nguyệt", "tiền mãn kinh", "mãn kinh", "khô hạn", "tuyến giáp", "bốc hỏa", "suy giảm nội tiết", "kinh nguyệt", "chậm kinh", "rong kinh", "mất kinh"]
+    },
+    {
+      "id": "hiem_muon",
+      "name": "Hiếm muộn / IVF / Canh trứng",
+      "keywords": ["hiếm muộn", "ivf", "iui", "thả lâu", "chưa có bé", "canh trứng", "vô sinh", "kích trứng", "buồng trứng đa nang", "pcos", "tinh dịch đồ"]
+    },
+    {
+      "id": "nam_khoa",
+      "name": "Nam khoa / Sức khỏe tình dục",
+      "keywords": ["nam khoa", "nam học", "xuất tinh sớm", "rối loạn cương", "sinh lý nam", "yếu sinh lý", "tình dục", "cực khoái", "giảm ham muốn", "bao quy đầu", "hss"]
+    },
+    {
+      "id": "xet_nghiem",
+      "name": "Xét nghiệm / Tầm soát / Siêu âm vú",
+      "keywords": ["xét nghiệm", "hpv", "tầm soát", "tiền hôn nhân", "pap", "ung thư cổ tử cung", "kết quả xét nghiệm", "siêu âm vú", "lấy máu", "chụp nhũ ảnh"]
+    },
+    {
+      "id": "thuoc_haumai",
+      "name": "Mua thuốc / Hậu mãi / Tái khám",
+      "keywords": ["ship thuốc", "gửi thuốc", "hẹn ship thuốc", "chờ thuốc về", "mua thuốc", "đơn thuốc", "uống thuốc"]
+    },
+    {
+      "id": "khac",
+      "name": "Dịch vụ khác / Tư vấn chung",
+      "keywords": []
+    }
+  ],
+  "tags": {
+    "booking_confirmed": ["Đặt lịch", "Đã đặt lịch", "Đặt lịch thành công", "Đã chốt lịch", "STT"],
+    "booking_intent": ["Hỏi lịch khám", "Quan tâm khám", "Chờ chốt lịch", "Chờ lịch tsau", "Chưa đặt lịch", "Cmt Hỏi địa chỉ"],
+    "returning_visit": ["Tái khám", "Hậu mãi", "Khách cũ", "Lấy kết quả", "Hẹn ship thuốc", "Chờ thuốc về"],
+    "first_visit": ["Khách mới", "Khám mới", "Lần đầu"],
+    "complaint": ["Khiếu nại", "Phàn nàn", "Cần xử lý gấp", "Điểm nóng", "Chờ xử lý"],
+    "ignore_comment_hotspot": ["Cmt tag bb", "Cmt khác"]
+  },
+  "pages": [
+    {
+      "page_id": "106787724377545",
+      "label": "4Women Clinic",
+      "platform": "facebook",
+      "enabled": true
+    },
+    {
+      "page_id": "115437756834868",
+      "label": "Dr4women - Bs Phan Chí Thành",
+      "platform": "facebook",
+      "enabled": true
+    },
+    {
+      "page_id": "115642078300742",
+      "label": "4WomenAcademy - Viện NC SK Phụ nữ",
+      "platform": "facebook",
+      "enabled": true
+    },
+    {
+      "page_id": "1004134092784941",
+      "label": "Sexual-Wellness Academy",
+      "platform": "facebook",
+      "enabled": true
+    },
+    {
+      "page_id": "pzl_2224452884718313145",
+      "label": "Zalo: Phòng Khám Bs Thành",
+      "platform": "zalo",
+      "enabled": true
+    },
+    {
+      "page_id": "pzl_789658302232878125",
+      "label": "Zalo: Dr Women",
+      "platform": "zalo",
+      "enabled": true
+    }
+  ],
+  "publishing": {
+    "github_repo": "hoand-cloud/bao-cao-4women",
+    "local_repo_dir": "/home/antigravity/bao-cao-4women",
+    "public_base_url": "https://hoand-cloud.github.io/bao-cao-4women",
+    "branch": "main"
+  },
+  "zalo_notification": {
+    "enabled": true,
+    "page_id": "pzl_2224452884718313145",
+    "page_label": "Zalo: Phòng Khám Bs Thành",
+    "conversation_id": "pzl_g_2224452884718313145_7620435273095132838",
+    "group_name": "CSKH dr4women",
+    "group_invite_url": "https://zalo.me/g/glqyea694"
+  }
+}

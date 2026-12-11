@@ -1,0 +1,62 @@
+name: Daily PK 4women Clinic Report (08:00 VN)
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 AM Asia/Ho_Chi_Minh (GMT+7) every day
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Ngày cần chạy (YYYY-MM-DD, để trống = tự động lấy ngày hôm qua)'
+        required: false
+        default: ''
+      skip_zalo:
+        description: 'Bỏ qua bước gửi tin nhắn Zalo (chỉ cập nhật link web)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-4women-report
+  cancel-in-progress: false
+
+jobs:
+  build-publish-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify Pancake token secret
+        env:
+          PANCAKE_ACCESS_TOKEN: ${{ secrets.PANCAKE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$PANCAKE_ACCESS_TOKEN" ]; then
+            echo "::error::Chưa cấu hình Secret PANCAKE_ACCESS_TOKEN trong GitHub Repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Pull Pancake data, publish GitHub Pages & notify Zalo group
+        env:
+          PANCAKE_ACCESS_TOKEN: ${{ secrets.PANCAKE_ACCESS_TOKEN }}
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_SKIP_ZALO: ${{ github.event.inputs.skip_zalo }}
+        run: |
+          ARGS="--in-place"
+          if [ -n "$INPUT_DATE" ]; then
+            ARGS="$ARGS --date $INPUT_DATE"
+          fi
+          if [ "$INPUT_SKIP_ZALO" = "true" ]; then
+            ARGS="$ARGS --skip-zalo"
+          fi
+          python3 scripts/publish_daily.py $ARGS
