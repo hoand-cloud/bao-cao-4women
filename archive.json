@@ -4,12 +4,12 @@
     "date_vn": "10/12/2026",
     "slug": "1012",
     "label": "10/12/2026 (Thứ Năm)",
-    "conversations": 519,
-    "sla_pct": 32.5,
-    "avg_fmt": "23,1p",
-    "booking_intent": 137,
-    "booking_confirmed": 36,
-    "urgent_hotspots": 107,
-    "updated_at": "2026-12-11T09:58:59+07:00"
+    "conversations": 593,
+    "sla_pct": 30.7,
+    "avg_fmt": "24,1p",
+    "booking_intent": 154,
+    "booking_confirmed": 38,
+    "urgent_hotspots": 118,
+    "updated_at": "2026-12-11T14:13:50+07:00"
   }
 ]
