@@ -71,6 +71,12 @@ def fetch_real_pages_data(
     until_utc = local_end.astimezone(timezone.utc)
     since_ts = int(since_utc.timestamp())
     until_ts = int(until_utc.timestamp())
+    # Pancake filters conversations by `updated_at`. Extend `conv_until_ts` up to now
+    # (capped at +7 days after target date) so conversations active on target_date that
+    # received follow-up messages later that night or the next morning are NEVER missed.
+    # sla_analyzer.py strictly filters messages to [00:00 .. cutoff] of target_date.
+    now_ts = int(datetime.now(timezone.utc).timestamp()) + 60
+    conv_until_ts = min(max(until_ts, now_ts), until_ts + 7 * 86400)
 
     # Determine target pages from config.json + tokens
     configured_pages = [p for p in (config.get("pages") or []) if p.get("enabled", True)]
@@ -117,8 +123,8 @@ def fetch_real_pages_data(
     raw_pages: List[Dict[str, Any]] = []
 
     for pid, pmeta in pages_by_id.items():
-        if pid not in client.page_tokens:
-            print(f"[Bỏ qua] {pmeta['label']} ({pid}): chưa có page_access_token trong .env", file=sys.stderr)
+        if pid not in client.page_tokens and not client.user_access_token:
+            print(f"[Bỏ qua] {pmeta['label']} ({pid}): chưa có page_access_token hoặc PANCAKE_ACCESS_TOKEN trong .env", file=sys.stderr)
             continue
 
         print(f"[Đang tải] {pmeta['label']} ({pid})...")
@@ -137,7 +143,7 @@ def fetch_real_pages_data(
         convs = client.get_conversations(
             page_id=pid,
             since_ts=since_ts,
-            until_ts=until_ts,
+            until_ts=conv_until_ts,
             conv_type=None if include_comments else "INBOX",
         )
         print(f"  -> Tìm thấy {len(convs)} hội thoại có hoạt động. Đang tải tin nhắn chi tiết...")
@@ -147,8 +153,10 @@ def fetch_real_pages_data(
             cid = str(conv.get("id") or "")
             if not cid:
                 continue
+            custs = conv.get("customers") or []
+            cust_id = str(custs[0].get("id") or "") if (isinstance(custs, list) and custs and isinstance(custs[0], dict)) else None
             try:
-                msgs, _meta = client.get_messages(pid, cid, since_utc=since_utc)
+                msgs, _meta = client.get_messages(pid, cid, since_utc=since_utc, customer_id=cust_id)
             except PancakeAPIError as exc:
                 print(f"    [Lỗi tải tin] conv={cid}: {exc}", file=sys.stderr)
                 msgs = []

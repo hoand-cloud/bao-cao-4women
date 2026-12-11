@@ -201,8 +201,13 @@ def render_html_report(report: Dict[str, Any], base_dir: Optional[Path] = None) 
     page_cards_html: List[str] = []
     page_bars_html: List[str] = []
     for p in pages:
-        plat_cls = "badge-zalo" if "zalo" in p["platform"] else "badge-fb"
-        plat_txt = "Zalo" if "zalo" in p["platform"] else "Facebook"
+        plat = str(p["platform"]).lower()
+        if "tiktok" in plat:
+            plat_cls, plat_txt = "badge-tiktok", "TikTok"
+        elif "zalo" in plat:
+            plat_cls, plat_txt = "badge-zalo", "Zalo"
+        else:
+            plat_cls, plat_txt = "badge-fb", "Facebook"
         sla_cls = _sla_badge_class(p["sla_pct"])
         msg_share = (p["total_msgs"] / kpi["total_messages"] * 100.0) if kpi["total_messages"] else 0.0
         bar_w = round(p["total_msgs"] / max_page_msgs * 100.0, 1)
@@ -579,6 +584,7 @@ def render_html_report(report: Dict[str, Any], base_dir: Optional[Path] = None) 
     .badge-cream {{ background: #F7EBDA; color: #7C5321; }}
     .badge-fb {{ background: #DBEAFE; color: #1D4ED8; }}
     .badge-zalo {{ background: #E0F2FE; color: #0284C7; }}
+    .badge-tiktok {{ background: #18181B; color: #FFFFFF; }}
 
     .txt-primary {{ color: var(--primary); font-weight: 700; }}
     .txt-gold {{ color: #8C5E28; font-weight: 700; }}
@@ -1366,7 +1372,7 @@ def render_html_report(report: Dict[str, Any], base_dir: Optional[Path] = None) 
               <strong>${{escHtml(c.customer)}}</strong>
               <div class="sub-mini">${{escHtml(c.first_time)}} – ${{escHtml(c.last_time)}} • ${{c.total_msgs}} tin (${{c.customer_msgs}}/${{c.staff_msgs}})</div>
             </td>
-            <td><span class="badge ${{c.platform === 'zalo' ? 'badge-zalo' : 'badge-fb'}}">${{escHtml(c.page_label)}}</span></td>
+            <td><span class="badge ${{c.platform === 'tiktok' ? 'badge-tiktok' : (c.platform === 'zalo' ? 'badge-zalo' : 'badge-fb')}}">${{escHtml(c.page_label)}}</span></td>
             <td>
               <div style="white-space:nowrap"><strong>${{escHtml(c.staff)}}</strong></div>
               <div class="sub-mini">${{escHtml(c.shift_name)}}</div>

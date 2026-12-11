@@ -80,7 +80,7 @@ def format_zalo_summary(report: Dict[str, Any], report_url: str, latest_url: str
 
     lines = [
         f"📊 BÁO CÁO CSKH PK 4WOMEN CLINIC — {header_date.upper()}",
-        f"(Tổng hợp {kpi['total_pages']} kênh: Fanpage FB & Zalo)",
+        f"(Tổng hợp {kpi['total_pages']} kênh: Fanpage FB, Zalo & TikTok)",
         "",
         f"💬 Hội thoại: {kpi['total_conversations']} hội thoại ({kpi['total_messages']:,} tin nhắn)".replace(",", "."),
         f"⏱ Phản hồi TB: {kpi['avg_fmt']} | Trung vị: {kpi['median_fmt']}",

@@ -263,6 +263,24 @@
       "label": "Zalo: Dr Women",
       "platform": "zalo",
       "enabled": true
+    },
+    {
+      "page_id": "ttm_-0007Kv-4uuB-pDqz-ukTnor3bFttNO_MbiT",
+      "label": "TikTok: Bs Phan Chí Thành - Dr4women",
+      "platform": "tiktok",
+      "enabled": true
+    },
+    {
+      "page_id": "ttm_-000xiRbF0mNXqWpKeEtDE53exEU77H1rXXq",
+      "label": "TikTok: PK 4womenclinic",
+      "platform": "tiktok",
+      "enabled": true
+    },
+    {
+      "page_id": "ttm_-000aEx1k5p8bOpORL8rnAQ0dEF_p5RTs-Ge",
+      "label": "TikTok: 4Women Academy",
+      "platform": "tiktok",
+      "enabled": true
     }
   ],
   "publishing": {

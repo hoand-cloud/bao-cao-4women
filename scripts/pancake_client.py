@@ -250,10 +250,54 @@ class PancakeClient:
             )
         return token
 
+    def _user_request(
+        self,
+        method: str,
+        url: str,
+        params: Optional[Dict[str, Any]] = None,
+        bucket: str = "user",
+        json_body: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Request an account/user-level Pancake endpoint via Bearer token with ?access_token= fallback."""
+        if not self.user_access_token:
+            raise PancakeAPIError("Thiếu PANCAKE_ACCESS_TOKEN để gọi Pancake User API.")
+        try:
+            return self._request(
+                method,
+                url,
+                params=params,
+                bucket=bucket,
+                extra_headers={"Authorization": f"Bearer {self.user_access_token}"},
+                json_body=json_body,
+            )
+        except PancakeAPIError:
+            fallback_params = dict(params or {})
+            fallback_params["access_token"] = self.user_access_token
+            return self._request(
+                method,
+                url,
+                params=fallback_params,
+                bucket=bucket,
+                json_body=json_body,
+            )
+
     # ------------------------------------------------------------------
-    # Page-level endpoints (Page Access Token)
+    # Page-level endpoints (Page Access Token, with User API fallback for TikTok etc.)
     # ------------------------------------------------------------------
     def get_users(self, page_id: str) -> List[Dict[str, Any]]:
+        if str(page_id) not in self.page_tokens:
+            if not self.user_access_token:
+                raise PancakeAPIError(f"Chưa có page_access_token cho page_id={page_id}.")
+            try:
+                data = self._user_request(
+                    "GET",
+                    f"{USER_API_BASE}/pages/{page_id}/users",
+                    bucket=f"user:{page_id}",
+                )
+                users = data.get("users") or data.get("data") or []
+                return users if isinstance(users, list) else []
+            except PancakeAPIError:
+                return []
         token = self._require_page_token(page_id)
         data = self._request(
             "GET",
@@ -265,6 +309,19 @@ class PancakeClient:
         return users if isinstance(users, list) else []
 
     def get_tags(self, page_id: str) -> List[Dict[str, Any]]:
+        if str(page_id) not in self.page_tokens:
+            if not self.user_access_token:
+                raise PancakeAPIError(f"Chưa có page_access_token cho page_id={page_id}.")
+            try:
+                data = self._user_request(
+                    "GET",
+                    f"{USER_API_BASE}/pages/{page_id}/tags",
+                    bucket=f"user:{page_id}",
+                )
+                tags = data.get("tags") or data.get("data") or []
+                return tags if isinstance(tags, list) else []
+            except PancakeAPIError:
+                return []
         token = self._require_page_token(page_id)
         data = self._request(
             "GET",
@@ -285,15 +342,65 @@ class PancakeClient:
     ) -> List[Dict[str, Any]]:
         """
         Fetch conversations active within [since_ts, until_ts] (Unix UTC seconds).
-        Uses public_api/v2 with pagination via last_conversation_id, falling back to v1 if needed.
+        Uses public_api/v2 (with page_access_token) when available, or falls back to
+        User API v1 (/api/v1/pages/{page_id}/conversations) for channels without
+        page_access_token such as TikTok Business Messaging.
         """
+        if str(page_id) not in self.page_tokens and self.user_access_token:
+            results: List[Dict[str, Any]] = []
+            seen_ids = set()
+            current_count = 0
+            since_dt = datetime.fromtimestamp(since_ts, tz=timezone.utc)
+
+            for _ in range(max_pages):
+                params: Dict[str, Any] = {
+                    "unread_first": "false",
+                    "current_count": current_count,
+                }
+                if conv_type:
+                    params["type"] = conv_type
+                data = self._user_request(
+                    "GET",
+                    f"{USER_API_BASE}/pages/{page_id}/conversations",
+                    params=params,
+                    bucket=f"user:{page_id}",
+                )
+                batch = data.get("conversations") or data.get("data") or []
+                if not isinstance(batch, list) or not batch:
+                    break
+
+                oldest_dt: Optional[datetime] = None
+                added = 0
+                for conv in batch:
+                    cid = str(conv.get("id") or "")
+                    if not cid or cid in seen_ids:
+                        continue
+                    seen_ids.add(cid)
+                    dt_upd = parse_utc_iso(conv.get("updated_at"))
+                    if dt_upd and (oldest_dt is None or dt_upd < oldest_dt):
+                        oldest_dt = dt_upd
+                    # Keep any conversation updated on or after since_dt (analyzer filters exact day)
+                    if dt_upd is None or dt_upd >= since_dt:
+                        if conv_type and str(conv.get("type") or "").upper() != conv_type.upper():
+                            continue
+                        results.append(conv)
+                        added += 1
+
+                current_count += len(batch)
+                if len(batch) < 30:
+                    break
+                if oldest_dt and oldest_dt < since_dt:
+                    break
+
+            return results
+
         token = self._require_page_token(page_id)
-        results: List[Dict[str, Any]] = []
+        results = []
         seen_ids = set()
         last_conversation_id: Optional[str] = None
 
         for _ in range(max_pages):
-            params: Dict[str, Any] = {
+            params = {
                 "page_access_token": token,
                 "since": since_ts,
                 "until": until_ts,
@@ -346,29 +453,42 @@ class PancakeClient:
         conversation_id: str,
         since_utc: Optional[datetime] = None,
         max_batches: int = 12,
+        customer_id: Optional[str] = None,
     ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
         """
         Fetch messages for a conversation (Pancake returns newest-first in batches of 30).
         Stops paginating early once messages older than `since_utc` are reached.
         Returns (messages_chronological_asc, extra_meta).
         """
-        token = self._require_page_token(page_id)
+        use_user_api = str(page_id) not in self.page_tokens and bool(self.user_access_token)
+        token = "" if use_user_api else self._require_page_token(page_id)
         collected: List[Dict[str, Any]] = []
         seen_ids = set()
         extra_meta: Dict[str, Any] = {}
         current_count = 0
 
         for _ in range(max_batches):
-            params: Dict[str, Any] = {"page_access_token": token}
-            if current_count > 0:
-                params["current_count"] = current_count
+            if use_user_api:
+                params: Dict[str, Any] = {"current_count": current_count}
+                if customer_id:
+                    params["customer_id"] = customer_id
+                data = self._user_request(
+                    "GET",
+                    f"{USER_API_BASE}/pages/{page_id}/conversations/{conversation_id}/messages",
+                    params=params,
+                    bucket=f"user:{page_id}",
+                )
+            else:
+                params = {"page_access_token": token}
+                if current_count > 0:
+                    params["current_count"] = current_count
+                data = self._request(
+                    "GET",
+                    f"{PUBLIC_API_V1}/pages/{page_id}/conversations/{conversation_id}/messages",
+                    params=params,
+                    bucket=f"page:{page_id}",
+                )
 
-            data = self._request(
-                "GET",
-                f"{PUBLIC_API_V1}/pages/{page_id}/conversations/{conversation_id}/messages",
-                params=params,
-                bucket=f"page:{page_id}",
-            )
             if not extra_meta and isinstance(data, dict):
                 extra_meta = {
                     k: v for k, v in data.items() if k not in ("messages", "data")
