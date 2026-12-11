@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-10",
+    "date_vn": "10/12/2026",
+    "slug": "1012",
+    "label": "10/12/2026 (Thứ Năm)",
+    "conversations": 540,
+    "sla_pct": 31.6,
+    "avg_fmt": "23,0p",
+    "booking_intent": 143,
+    "booking_confirmed": 36,
+    "urgent_hotspots": 108,
+    "updated_at": "2026-12-11T09:35:27+07:00"
+  }
+]
