@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-13",
+    "date_vn": "13/12/2026",
+    "slug": "1312",
+    "label": "13/12/2026 (Chủ Nhật)",
+    "conversations": 412,
+    "sla_pct": 55.5,
+    "avg_fmt": "9,9p",
+    "booking_intent": 86,
+    "booking_confirmed": 20,
+    "urgent_hotspots": 44,
+    "updated_at": "2026-12-14T10:01:00+07:00"
+  },
+  {
     "date": "2026-12-12",
     "date_vn": "12/12/2026",
     "slug": "1212",
