@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-15",
+    "date_vn": "15/12/2026",
+    "slug": "1512",
+    "label": "15/12/2026 (Thứ Ba)",
+    "conversations": 404,
+    "sla_pct": 58.0,
+    "avg_fmt": "11,9p",
+    "booking_intent": 80,
+    "booking_confirmed": 24,
+    "urgent_hotspots": 47,
+    "updated_at": "2026-12-16T09:02:15+07:00"
+  },
+  {
     "date": "2026-12-14",
     "date_vn": "14/12/2026",
     "slug": "1412",
