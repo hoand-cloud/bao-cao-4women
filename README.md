@@ -6,6 +6,7 @@
 
 | Ngày | Link báo cáo | Hội thoại | SLA ≤ 5p | TB phản hồi | Đặt lịch (Chốt/Nhu cầu) | Điểm nóng Khẩn |
 |---|---|---:|---:|---:|---:|---:|
+| 19/12/2026 (Thứ Bảy) | [https://hoand-cloud.github.io/bao-cao-4women/1912](https://hoand-cloud.github.io/bao-cao-4women/1912/) | 932 | 60,1% | 12,5p | 56/133 | 42 |
 | 18/12/2026 (Thứ Sáu) | [https://hoand-cloud.github.io/bao-cao-4women/1812](https://hoand-cloud.github.io/bao-cao-4women/1812/) | 1383 | 54,4% | 15,6p | 49/154 | 74 |
 | 17/12/2026 (Thứ Năm) | [https://hoand-cloud.github.io/bao-cao-4women/1712](https://hoand-cloud.github.io/bao-cao-4women/1712/) | 1782 | 37,2% | 25,0p | 5/149 | 96 |
 | 16/12/2026 (Thứ Tư) | [https://hoand-cloud.github.io/bao-cao-4women/1612](https://hoand-cloud.github.io/bao-cao-4women/1612/) | 406 | 48,9% | 12,7p | 16/92 | 58 |
