@@ -14,7 +14,7 @@ on:
         description: 'Bỏ qua bước gửi tin nhắn Zalo (chỉ cập nhật link web)'
         type: boolean
         required: false
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -46,17 +46,13 @@ jobs:
             exit 1
           fi
 
-      - name: Pull Pancake data, publish GitHub Pages & notify Zalo group
+      - name: Pull Pancake data & publish GitHub Pages (no Zalo messaging)
         env:
           PANCAKE_ACCESS_TOKEN: ${{ secrets.PANCAKE_ACCESS_TOKEN }}
           INPUT_DATE: ${{ github.event.inputs.date }}
-          INPUT_SKIP_ZALO: ${{ github.event.inputs.skip_zalo }}
         run: |
-          ARGS="--in-place"
+          ARGS="--in-place --skip-zalo"
           if [ -n "$INPUT_DATE" ]; then
             ARGS="$ARGS --date $INPUT_DATE"
-          fi
-          if [ "$INPUT_SKIP_ZALO" = "true" ]; then
-            ARGS="$ARGS --skip-zalo"
           fi
           python3 scripts/publish_daily.py $ARGS

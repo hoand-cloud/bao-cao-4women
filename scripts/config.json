@@ -290,7 +290,7 @@
     "branch": "main"
   },
   "zalo_notification": {
-    "enabled": true,
+    "enabled": false,
     "page_id": "pzl_2224452884718313145",
     "page_label": "Zalo: Phòng Khám Bs Thành",
     "conversation_id": "pzl_g_2224452884718313145_7620435273095132838",
