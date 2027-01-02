@@ -1,5 +1,18 @@
 [
   {
+    "date": "2027-01-01",
+    "date_vn": "01/01/2027",
+    "slug": "0101",
+    "label": "01/01/2027 (Thứ Sáu)",
+    "conversations": 345,
+    "sla_pct": 41.9,
+    "avg_fmt": "18,3p",
+    "booking_intent": 52,
+    "booking_confirmed": 6,
+    "urgent_hotspots": 36,
+    "updated_at": "2027-01-02T08:53:09+07:00"
+  },
+  {
     "date": "2026-12-31",
     "date_vn": "31/12/2026",
     "slug": "3112",
